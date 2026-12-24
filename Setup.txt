@@ -1,0 +1,109 @@
+POCKETDOCK   /   Google Pixel on Windows
+Windows 10   ·   Local, unofficial controller
+
+TRY IT FIRST
+Click Try practice mode. The landscape is simulated. Use the arrow
+keys or the on-screen pad. Save position A, move, save B and click
+Run A → B. Exit practice to use the real hardware. Practice sends
+no Bluetooth commands.
+
+LIVE VIEW
+1. Connect your Pixel and PC to the same trusted Wi-Fi network.
+2. Click Open Pixel. On first use, allow the download of scrcpy. Mirror My Pixel handles pairing.
+   On the Pixel use Settings > System > Developer options > Wireless
+   debugging > Pair device with QR code. If needed, enable Developer
+   options by tapping Build number seven times in About phone.
+3. Open the normal Pixel Camera. Keep My Pixel open, behind this window
+   if you like. Minimizing My Pixel can interrupt the preview.
+4. Click Control Pixel to use the mouse in scrcpy, including to start or
+   stop recording. Switching away locks movement. Return to PocketDock
+   and click Enable movement when ready. The monitor shows the full
+   phone screen, including visible notifications. It saves no footage.
+
+DIRECT GIMBAL CONTROL   /   EXPERIMENTAL
+DJI has not certified this controller. The experimental Bluetooth commands
+have not been verified on your SE. A Bluetooth connection alone cannot
+prove the motion commands will work. Movement or device damage is possible.
+Use the original controls if you do not want to test this method.
+
+1. Secure the phone with the correct clamp, mount the gimbal on a stable
+   tripod and clear room for movement. Stay beside the power button for
+   first use. Power on the gimbal. Complete DJI activation first if needed.
+2. Close DJI Mimo and temporarily switch off Bluetooth on the Pixel.
+   Leave the phone Wi-Fi and PC Bluetooth on. Use Pixel Camera instead of
+   Mimo when the PC is controlling the gimbal directly.
+3. Click Scan. Select only your own OMSE device, then Connect gimbal.
+   Nothing moves on connection. If absent, check it is powered on,
+   nearby and free from competing connections, then scan again. The
+   device list uses DJI's standard OMSE prefix. A renamed unit may be
+   hidden. No Windows pairing or changes to the firmware are required
+   by this program.
+4. Test 1° pan asks before sending one short relative movement request.
+   Only confirm success if the real gimbal moved slightly and stopped.
+   If the motion is unexpected, turn off the gimbal. If it did not move,
+   select No, disconnect and use the physical controls. Do not repeat
+   commands to force an unresponsive unit.
+5. Start on Fine and try each direction separately. Check directions and
+   clearance before using presets. Always supervise motion.
+
+CONTROLS
+Arrow keys or mouse     Hold to repeat steps. Release to stop requesting.
+Space or STOP           Cancels future steps. A sent step can still finish.
+Esc                     Locks the physical controls in this app.
+Step size               Requests 1°, 2° or 3° about every 0.3 seconds.
+Set origin              Makes here zero and clears A and B. No movement.
+Return to origin        Moves back toward the current session's zero.
+Save A / Save B         Saves the current offset for this session.
+Go to A / Go to B       Returns to the selected offset.
+Run A → B               Goes to A, then B, once. No recording is triggered.
+
+This app adds the requested steps to estimate positions. It has no
+verified angle feedback from the SE. Offsets can drift. Return to origin
+does not perform hardware calibration. Software offsets are bounded at
+±45° pan and ±20° tilt relative to your chosen zero. These are not actual
+mechanical limits. Stay clear of physical stops. Reframe and set a new
+origin after manual changes. No settings or presets persist on disconnect.
+
+WHEN FINISHED
+Disconnect, close My Pixel and disable Wireless debugging when done.
+Turn the Pixel's Bluetooth back on to return to DJI Mimo.
+
+REFERENCES
+DJI Osmo Mobile SE manual and support
+https://www.dji.com/support/product/osmo-mobile-se
+Motion packet layout adapted from OM Research, MIT license in NOTICE.txt
+https://github.com/alkersan/om-research/tree/b27c9230166346300af24cda95e487de69fddf5a
+Windows mirroring powered by the existing scrcpy installation
+https://github.com/Genymobile/scrcpy
+
+
+GALLERY   /   Wireless copies to Windows
+With your Pixel connected, choose Gallery at the top of PocketDock.
+Each visit refreshes the list. Stop recording first, then click Refresh
+if a new video has not appeared. Only media stored on this Pixel and
+listed by Android is available. Cloud-only items need downloading to the
+phone first. Filter by Videos, Photos, folder, or search by filename.
+
+Select one item or use Ctrl or Shift for multiple items. Drag them into
+a folder in Windows File Explorer. Leave PocketDock open and the phone
+connected until the copy finishes. Explorer handles duplicate prompts.
+Copy to folder offers a folder picker, progress and cancellation. It
+adds a number if the filename already exists. Cancelling keeps completed
+files. Neither method deletes or edits the originals on the Pixel.
+
+The Gallery uses your existing ADB connection. A small temporary helper
+on the Pixel produces thumbnails on demand and is removed after each
+batch. Previews are cached in PC memory only. The Camera tab continues
+to use the existing My Pixel window. Gallery locks gimbal movement.
+
+
+SEND FILES TO THE PIXEL
+Open Gallery and choose Send to Pixel, or drag files from Explorer into
+Gallery. On the phone open Files > Downloads > PocketDock. Documents and
+other non-media files appear in Files. Use Refresh for new gallery media.
+Existing names are preserved with numbered copies. The app checks each
+upload against its SHA-256 digest before publishing it to the folder.
+If Wi-Fi drops, a hidden .part file may remain until you remove it.
+
+Both directions run in the background. Keep the app open until done.
+Cancel copy stops the active transfer. Completed copies remain available.
